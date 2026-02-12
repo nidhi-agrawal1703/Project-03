@@ -10,6 +10,7 @@
 <html>
 <head>
 <meta charset="ISO-8859-1">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>Faculty List</title>
 <link rel="icon" type="image/png" href="<%=ORSView.APP_CONTEXT%>/img/logo.png" sizes="16x16" />
  <style>
@@ -99,12 +100,12 @@
 	<table class="table table-bordered table-light table-hover">
 		<thead>
                     <tr align="center" style="background:#8C8C8C;">
-                    <th width="5%"><input type="checkbox" id="selectall" /></th>
+                    <th width="5%">Select<br><input type="checkbox" id="selectall" /></th>
                     <th width="5%" class="text">S.NO</th>
-					<th width="15%" class="text">Product Name</th>
+					<th width="25%" class="text">Product Name</th>
 					<th width="15%" class="text">Product Amount</th>
 					<th width="20%" class="text">Purchase Date</th>
-					<th width="10%" class="text">Product Category</th>
+					<th width="25%" class="text">Product Category</th>
 					<th>Edit</th>
 
                      </tr>

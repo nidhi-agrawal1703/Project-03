@@ -8,15 +8,25 @@
   <link rel="icon" type="image/png" href="<%=ORSView.APP_CONTEXT%>/img/logo.png" sizes="16x16" />
   <!-- Font Awesome -->
   <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.6.3/css/all.css">
+  
   <!-- Bootstrap CSS -->
- 
+ 	
+	
 	<!-- Bootstrap Libraries -->
 <!-- 	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.4.1/dist/css/bootstrap.min.css"> -->
+
+    <!-- jQuery (must be first) -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<!-- jQuery UI -->
+<script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
+<link rel="stylesheet" href="https://code.jquery.com/ui/1.13.2/themes/base/jquery-ui.css">
+	    
     <link rel="stylesheet"
 	href="https://maxcdn.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css">
 	<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>	
- <script
-	src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+<!--   <script
+	src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script> -->
 <script
 	src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.16.0/umd/popper.min.js"></script>
 <script
@@ -41,8 +51,9 @@
 <!-- SCRIPTS: jQuery full -> Popper -> Bootstrap -> then your custom scripts -->
   
   <!-- Move your custom JS below the libraries -->
-    <script type="text/javascript" src="/Project-03/js/datepicker.js"></script>
-  <script type="text/javascript" src="/Project-03/js/checkbox.js"></script>
+  	
+  	<script type="text/javascript" src="/Project-03/js/datepicker.js"></script>
+    <script type="text/javascript" src="/Project-03/js/checkbox.js"></script>
  
  <%
 UserDTO user = (UserDTO) session.getAttribute("user");
@@ -148,7 +159,8 @@ if(userLoggedIn){
           <div class="dropdown-menu">
             <a class="dropdown-item" href="<%=ORSView.MARKSHEET_CTL%>"><i class="fa fa-file"></i> Add Marksheet</a>
             <a class="dropdown-item" href="<%=ORSView.MARKSHEET_LIST_CTL%>"><i class="fa fa-list"></i> Marksheet List</a>
-            
+            <a class="dropdown-item" href="<%=ORSView.MARKSHEET_MERIT_LIST_CTL%>"><i class="fa fa-star"></i> Merit List</a>
+            <a class="dropdown-item" href="<%=ORSView.GET_MARKSHEET_CTL%>"><i class="fa fa-copy"></i> Get Marksheet</a>
            </div>
         </li>
         
@@ -171,14 +183,6 @@ if(userLoggedIn){
         </li>
        
        <%} %>
-        <!-- MARKSHEET -->
-        <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle" href="#" role="button"  data-toggle="dropdown" style="color:white;">Get Marksheet</a>
-          <div class="dropdown-menu">
-            <a class="dropdown-item" href="<%=ORSView.MARKSHEET_MERIT_LIST_CTL%>"><i class="fa fa-star"></i> Merit List</a>
-            <a class="dropdown-item" href="<%=ORSView.GET_MARKSHEET_CTL%>"><i class="fa fa-copy"></i> Get Marksheet</a>
-          </div>
-        </li>
         
         <!-- PRODUCT -->
         <li class="nav-item dropdown">
@@ -189,7 +193,51 @@ if(userLoggedIn){
           </div>
         </li>
         
-
+		<!-- CUSTOMER -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button"  data-toggle="dropdown" style="color:white;">Customer</a>
+          <div class="dropdown-menu">
+            <a class="dropdown-item" href="<%=ORSView.CUSTOMER_CTL%>"><i class="fa fa-box"></i> Add Customer</a>
+            <a class="dropdown-item" href="<%=ORSView.CUSTOMER_LIST_CTL%>"><i class="fa fa-list"></i> Customer List</a>
+          </div>
+        </li>
+        
+        <!-- STAFF -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button"  data-toggle="dropdown" style="color:white;">Staff</a>
+          <div class="dropdown-menu">
+            <a class="dropdown-item" href="<%=ORSView.STAFF_CTL%>"><i class="fa fa-box"></i> Add Staff</a>
+            <a class="dropdown-item" href="<%=ORSView.STAFF_LIST_CTL%>"><i class="fa fa-list"></i> Staff List</a>
+          </div>
+        </li>
+        
+        <!-- INQUIRY -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button"  data-toggle="dropdown" style="color:white;">Inquiry</a>
+          <div class="dropdown-menu">
+            <a class="dropdown-item" href="<%=ORSView.INQUIRY_CTL%>"><i class="fa fa-box"></i> Add Inquiry</a>
+            <a class="dropdown-item" href="<%=ORSView.INQUIRY_LIST_CTL%>"><i class="fa fa-list"></i> Inquiry List</a>
+          </div>
+        </li>
+        
+        <!-- COUPON -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button"  data-toggle="dropdown" style="color:white;">Coupon</a>
+          <div class="dropdown-menu">
+            <a class="dropdown-item" href="<%=ORSView.COUPON_CTL%>"><i class="fa fa-box"></i> Add Coupon</a>
+            <a class="dropdown-item" href="<%=ORSView.COUPON_LIST_CTL%>"><i class="fa fa-list"></i> Coupon List</a>
+          </div>
+        </li>
+        
+        <!-- COMPANY -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button"  data-toggle="dropdown" style="color:white;">Company</a>
+          <div class="dropdown-menu">
+            <a class="dropdown-item" href="<%=ORSView.COMPANY_CTL%>"><i class="fa fa-box"></i> Add Company</a>
+            <a class="dropdown-item" href="<%=ORSView.COMPANY_LIST_CTL%>"><i class="fa fa-list"></i> Company List</a>
+          </div>
+        </li>
+        
         <!-- PROFILE / LOGOUT -->
         <li class="nav-item dropdown" style="padding-right: 40px;">
           <a class="nav-link dropdown-toggle" data-toggle="dropdown" style="color:white;">

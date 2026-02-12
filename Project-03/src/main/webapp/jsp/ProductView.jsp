@@ -14,6 +14,7 @@
 <html>
 <head>
 <meta charset="ISO-8859-1">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>Add Product</title>
 <link rel="icon" type="image/png" href="<%=ORSView.APP_CONTEXT%>/img/logo.png" sizes="16x16" />
 <style>
@@ -127,7 +128,7 @@
  									<span class="input-group-text" id="basic-addon1"><i class="fas fa-calendar-alt" style="font-size: 25px;"></i></span>
  									
  								</div>
- 								<input type="text" id="udate" name="purchaseDate" placeholder="Select Purchase Date" value="<%=DataUtility.getDateString(dto.getPurchaseDate())%>">
+ 								<input type="text" id="udate" readonly="readonly" name="purchaseDate" placeholder="Select Purchase Date" value="<%=DataUtility.getDateString(dto.getPurchaseDate())%>">
  								<%=ServletUtility.getErrorMessage("purchaseDate", request)%>	 
  							</div>
  							

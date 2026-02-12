@@ -1,7 +1,10 @@
 package in.co.rays.proj3.util;
 
+import java.math.BigDecimal;
 import java.sql.Timestamp;
 import java.text.SimpleDateFormat;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.Date;
 
 
@@ -17,7 +20,11 @@ public class DataUtility {
 	
 	public static final String APP_TIME_FORMAT="dd-MM-yyyy HH:mm:ss";
 	
+	private static final DateTimeFormatter localDateformatter =DateTimeFormatter.ofPattern("yyyy-MM-dd");
+	
 	private static final SimpleDateFormat formatter=new SimpleDateFormat(APP_DATE_FORMAT);
+	
+	private static final SimpleDateFormat formatter1=new SimpleDateFormat("yyyy-MM-dd");
 	
 	private static final SimpleDateFormat timeFormatter=new SimpleDateFormat(APP_TIME_FORMAT);
 	
@@ -45,6 +52,14 @@ public class DataUtility {
 		}
 	}
 	
+	public static BigDecimal getBigDecimal(String val) {
+		if(DataValidator.isNotNull(val)){
+			return new BigDecimal(val.trim());
+		}else {
+			return null;
+		}
+	}
+	
 	public static Long getLong(String val) {
 		System.out.println("........in dataUtility..........."+val);
 		if (DataValidator.isLong(val)) {
@@ -64,9 +79,30 @@ public class DataUtility {
 		return date;
 	}
 	
+	public static LocalDate getLocalDate(String val) {
+		LocalDate date=null;
+		try {
+			date = LocalDate.parse(val, localDateformatter);
+			//date=LocalDate.parse(val);
+		} catch (Exception e) {
+			// TODO: handle exception
+		}
+		System.out.println("........in dataUtility..localDate"+date);
+		return date;
+	}
+	
 	public static String getDateString(Date date) {
 		try {
 			return formatter.format(date);
+		} catch (Exception e) {
+			// TODO: handle exception
+		}
+		return "";
+	}
+	
+	public static String getLocalDateString(LocalDate date) {
+		try {
+			return localDateformatter.format(date);
 		} catch (Exception e) {
 			// TODO: handle exception
 		}

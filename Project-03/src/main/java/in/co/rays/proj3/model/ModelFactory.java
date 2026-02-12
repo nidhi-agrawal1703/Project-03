@@ -150,6 +150,67 @@ public class ModelFactory {
 		return userModel;
 	}
 	
+	public CustomerModelInt getCustomerModel() {
+		CustomerModelInt customerModel=(CustomerModelInt)modelCache.get("customerModel");
+		if(customerModel==null) {
+			if("Hibernate".equals(DATABASE)) {
+				customerModel=new CustomerModelHibImpl();
+			}
+			
+			modelCache.put("customerModel", customerModel);
+		}
+
+		return customerModel;
+	}
+
+	public StaffModelInt getStaffModel() {
+		StaffModelInt staffModel=(StaffModelInt)modelCache.get("staffModel");
+		if(staffModel==null) {
+			if("Hibernate".equals(DATABASE)) {
+				staffModel=new StaffModelHibImpl();
+			}
+			
+			modelCache.put("staffModel", staffModel);
+		}
+
+		return staffModel;
+	}
+	
+	public InquiryModelInt getInquiryModel() {
+		InquiryModelInt inquiryModel=(InquiryModelInt)modelCache.get("inquiryModel");
+		if(inquiryModel==null) {
+			if("Hibernate".equals(DATABASE)) {
+				inquiryModel=new InquiryModelHibImpl();
+			}
+			
+			modelCache.put("inquiryModel", inquiryModel);
+		}
+
+		return inquiryModel;
+	}
+
+	public CouponModelInt getCouponModel() {
+		CouponModelInt couponModel=(CouponModelInt)modelCache.get("couponModel");
+		if(couponModel==null) {
+			if("Hibernate".equals(DATABASE)) {
+				couponModel=new CouponModelHibImpl();
+			}
+			modelCache.put("couponModel", couponModel);
+		}
+		return couponModel;
+	}
+	
+	public CompanyModelInt getCompanyModel() {
+		CompanyModelInt companyModel=(CompanyModelInt)modelCache.get("companyModel");
+		if(companyModel==null) {
+			if("Hibernate".equals(DATABASE)) {
+				companyModel=new CompanyModelHibImpl();
+			}
+			modelCache.put("companyModel", companyModel);
+		}
+		return companyModel;
+	}
+	
 	public ProductModelInt getProductModel() {
 		ProductModelInt productModel=(ProductModelInt)modelCache.get("productModel");
 		if(productModel==null) {

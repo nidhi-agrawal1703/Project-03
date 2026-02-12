@@ -56,13 +56,7 @@ public interface ORSView {
 
 	public String COLLEGE_LIST_VIEW = PAGE_FOLDER + "/CollegeListView.jsp";
 	public String COLLEGE_LIST_CTL = APP_CONTEXT + "/ctl/CollegeListCtl";
-
-	public String EXPERTISE_VIEW = PAGE_FOLDER + "/ExpertiseView.jsp";
-	public String EXPERTISE_CTL = APP_CONTEXT + "/ctl/ExpertiseCtl";
 	
-	public String EXPERTISE_LIST_VIEW = PAGE_FOLDER + "/ExpertiseListView.jsp";
-	public String EXPERTISE_LIST_CTL = APP_CONTEXT + "/ctl/ExpertiseListCtl";
-
 	public String STUDENT_VIEW = PAGE_FOLDER + "/StudentView.jsp";
 	public String STUDENT_CTL = APP_CONTEXT + "/ctl/StudentCtl";
 
@@ -104,7 +98,37 @@ public interface ORSView {
 	
 	public String PRODUCT_LIST_VIEW = PAGE_FOLDER + "/ProductListView.jsp";
 	public String PRODUCT_LIST_CTL = APP_CONTEXT + "/ctl/ProductListCtl";
-
+	
+	public String CUSTOMER_VIEW = PAGE_FOLDER + "/CustomerView.jsp";
+	public String CUSTOMER_CTL = APP_CONTEXT + "/ctl/CustomerCtl";
+	
+	public String CUSTOMER_LIST_VIEW = PAGE_FOLDER + "/CustomerListView.jsp";
+	public String CUSTOMER_LIST_CTL = APP_CONTEXT + "/ctl/CustomerListCtl";
+	
+	public String STAFF_VIEW = PAGE_FOLDER + "/StaffView.jsp";
+	public String STAFF_CTL = APP_CONTEXT + "/ctl/StaffCtl";
+	
+	public String STAFF_LIST_VIEW = PAGE_FOLDER + "/StaffListView.jsp";
+	public String STAFF_LIST_CTL = APP_CONTEXT + "/ctl/StaffListCtl";
+	
+	public String INQUIRY_VIEW = PAGE_FOLDER + "/InquiryView.jsp";
+	public String INQUIRY_CTL = APP_CONTEXT + "/ctl/InquiryCtl";
+	
+	public String INQUIRY_LIST_VIEW = PAGE_FOLDER + "/InquiryListView.jsp";
+	public String INQUIRY_LIST_CTL = APP_CONTEXT + "/ctl/InquiryListCtl";
+	
+	public String COUPON_VIEW = PAGE_FOLDER + "/CouponView.jsp";
+	public String COUPON_CTL = APP_CONTEXT + "/ctl/CouponCtl";
+	
+	public String COUPON_LIST_VIEW = PAGE_FOLDER + "/CouponListView.jsp";
+	public String COUPON_LIST_CTL = APP_CONTEXT + "/ctl/CouponListCtl";
+	
+	public String COMPANY_VIEW = PAGE_FOLDER + "/CompanyView.jsp";
+	public String COMPANY_CTL = APP_CONTEXT + "/ctl/CompanyCtl";
+	
+	public String COMPANY_LIST_VIEW = PAGE_FOLDER + "/CompanyListView.jsp";
+	public String COMPANY_LIST_CTL = APP_CONTEXT + "/ctl/CompanyListCtl";
+	
 	public String ERROR_VIEW = PAGE_FOLDER + "/ErrorView.jsp";
 	public String ERROR_CTL = APP_CONTEXT + "/ErrorCtl";
 

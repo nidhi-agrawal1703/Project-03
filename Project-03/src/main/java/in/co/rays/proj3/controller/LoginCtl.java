@@ -8,6 +8,9 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
 
+import org.hibernate.HibernateException;
+import org.hibernate.exception.JDBCConnectionException;
+
 import in.co.rays.proj3.dto.BaseDTO;
 import in.co.rays.proj3.dto.RoleDTO;
 import in.co.rays.proj3.dto.UserDTO;
@@ -126,7 +129,13 @@ public class LoginCtl extends BaseCtl {
 				e.printStackTrace();
 				ServletUtility.handleException(e, req, resp);
 				return;
-			}
+			}catch(JDBCConnectionException e) {
+				ServletUtility.setErrorMessage("Database Server Down",req);
+				ServletUtility.forward(getView(), req, resp);				
+			}//catch(HibernateException e) {
+				//ServletUtility.setErrorMessage("Database driver class is incorrect",req);
+				//ServletUtility.forward(getView(), req, resp);
+			//}
 		} else if (OP_SIGN_UP.equalsIgnoreCase(op)) {
 			ServletUtility.redirect(ORSView.USER_REGISTRATION_CTL, req, resp);
 			return;

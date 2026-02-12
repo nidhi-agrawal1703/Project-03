@@ -14,6 +14,7 @@
 <html>
 <head>
 <meta charset="ISO-8859-1">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>Add Timetable</title>
 <link rel="icon" type="image/png" href="<%=ORSView.APP_CONTEXT%>/img/logo.png" sizes="16x16" />
 <style>
@@ -119,16 +120,16 @@
  								</div>
  								<%
 											HashMap map = new HashMap();
-											map.put("1 semester", "1 semester");
-											map.put("2 semester", "2 semester");
-											map.put("3 semester", "3 semester");
-											map.put("4 semester", "4 semester");
-											map.put("5 semester", "5 semester");
-											map.put("6 semester", "6 semester");
-											map.put("7 semester", "7 semester");
-											map.put("8 semester", "8 semester");
-											map.put("9 semester", "9 semester");
-											map.put("10 semester", "10 semester");
+											map.put("1", "1");
+											map.put("2", "2");
+											map.put("3", "3");
+											map.put("4", "4");
+											map.put("5", "5");
+											map.put("6", "6");
+											map.put("7", "7");
+											map.put("8", "8");
+											map.put("9", "9");
+											map.put("10", "10");
 
 											String htmlList = HTMLUtility.getList("semesterId", dto.getSemester(), map);
 										%>

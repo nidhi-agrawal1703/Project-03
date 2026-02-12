@@ -72,22 +72,7 @@ public class UserCtl extends BaseCtl {
 			pass = false;
 		}
 
-		if (DataValidator.isNull(request.getParameter("password"))) {
-			request.setAttribute("password", PropertyReader.getValue("error.require", "Password"));
-			pass = false;
-		} else if (!DataValidator.isPasswordLength(request.getParameter("password"))) {
-			request.setAttribute("password", "Password should be 8 to 12 characters");
-			pass = false;
-		} else if (!DataValidator.isPassword(request.getParameter("password"))) {
-			request.setAttribute("password", "Must contain uppercase, lowercase, digit & special character");
-			pass = false;
-		}
-
-		if (DataValidator.isNull(request.getParameter("confirmPassword"))) {
-			request.setAttribute("confirmPassword", PropertyReader.getValue("error.require", "Confirm Password"));
-			pass = false;
-		}
-
+		
 		if (DataValidator.isNull(request.getParameter("gender"))) {
 			request.setAttribute("gender", PropertyReader.getValue("error.require", "Gender"));
 			pass = false;
@@ -98,6 +83,22 @@ public class UserCtl extends BaseCtl {
 			pass = false;
 		} else if (!DataValidator.isDate(request.getParameter("dob"))) {
 			request.setAttribute("dob", PropertyReader.getValue("error.date", "Date of Birth"));
+			pass = false;
+		}
+		
+		if (DataValidator.isNull(request.getParameter("password"))) {
+			request.setAttribute("password", PropertyReader.getValue("error.require", "password"));
+			pass = false;
+		} else if (!DataValidator.isPasswordLength(request.getParameter("password"))) {
+			request.setAttribute("password", "Password should be 8 to 12 characters");
+			pass = false;
+		} else if (!DataValidator.isPassword(request.getParameter("password"))) {
+			request.setAttribute("password", "Password Must contain uppercase, lowercase, digit & special character");
+			pass = false;
+		}
+		
+		if (DataValidator.isNull(request.getParameter("confirmPassword"))) {
+			request.setAttribute("confirmPassword", PropertyReader.getValue("error.require", "confirmPassword"));
 			pass = false;
 		}
 
@@ -116,13 +117,12 @@ public class UserCtl extends BaseCtl {
 			request.setAttribute("mobileNo", "Invalid Mobile No");
 			pass = false;
 		}
-
 		if (!request.getParameter("password").equals(request.getParameter("confirmPassword"))
 				&& !"".equals(request.getParameter("confirmPassword"))) {
-			request.setAttribute("confirmPassword", "Password and Confirm Password must be Same!");
+			
+			request.setAttribute("confirmPassword","Confirm  Password  should  be matched.");
 			pass = false;
 		}
-
 		return pass;
 	}
 	
@@ -173,7 +173,9 @@ public class UserCtl extends BaseCtl {
 	@Override
 	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		// TODO Auto-generated method stub
+		//System.out.println("Inside doPost of userctl");
 		String op = DataUtility.getString(request.getParameter("operation"));
+		//System.out.println("Operation in doPost of UserCtl: "+request.getParameter("operation"));
 		UserModelInt model=ModelFactory.getInstance().getUserModel();
 		//UserModel model = new UserModel();
 		
@@ -203,9 +205,12 @@ public class UserCtl extends BaseCtl {
 			ServletUtility.redirect(ORSView.USER_CTL, request, response);
 			return;
 		}else if (OP_UPDATE.equalsIgnoreCase(op)) {
+			System.out.println("in doPost() of update of userctl:");
 			UserDTO dto = (UserDTO) populateDTO(request);
+			System.out.println("Id in doPost() of update of userctl: "+id);
 			try {
 				if (id > 0) {
+					System.out.println("Role Id in UserCtl doPost: "+dto.getRoleId());
 					model.update(dto);
 				}
 				ServletUtility.setDto(dto, request);

@@ -13,6 +13,7 @@
 <html>
 <head>
 <meta charset="ISO-8859-1">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>My Profile</title>
 <link rel="icon" type="image/png"
 	href="<%=ORSView.APP_CONTEXT%>/img/logo.png" sizes="16x16" />
@@ -122,7 +123,7 @@ h1,h2,h3{
  									<span class="input-group-text" id="basic-addon1"><i class="fas fa-calendar-alt" style="font-size: 25px;"></i></span>
  									
  								</div>
- 								<input type="text" id="udate" name="dob" placeholder="Select Date of Birth" value="<%=DataUtility.getDateString(dto.getDob())%>">
+ 								<input type="text" readonly="readonly" id="udate" name="dob" placeholder="Select Date of Birth" value="<%=DataUtility.getDateString(dto.getDob())%>">
  								<%=ServletUtility.getErrorMessage("dob", request)%>	 
  							</div>
  							

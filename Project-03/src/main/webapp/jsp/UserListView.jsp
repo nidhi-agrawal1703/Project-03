@@ -12,6 +12,7 @@
 <html>
 <head>
 <meta charset="ISO-8859-1">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>Student List</title>
 <link rel="icon" type="image/png" href="<%=ORSView.APP_CONTEXT%>/img/logo.png" sizes="16x16" />
  <style>
@@ -103,7 +104,7 @@
 	<table class="table table-bordered table-light table-hover">
 		<thead>
                     <tr align="center" style="background:#8C8C8C;">
-                        <th>Select</th>
+                        <th>Select<br><input type="checkbox" id="selectall" /></th>
                         <th>S.No</th>
                         <th>First Name</th>
                         <th>Last Name</th>
@@ -122,7 +123,7 @@
 					%>
 		<tbody align="center">
                     <tr>
-                        <td><input type="checkbox" class="checkbox" name="ids" value="<%=dto.getId()%>" <%if(dto.getRoleId()==RoleDTO.ADMIN){ %><%="disabled" %><%} %>></td>
+                        <td><input type="checkbox" class="case" name="ids" value="<%=dto.getId()%>" <%if(dto.getRoleId()==RoleDTO.ADMIN){ %><%="disabled" %><%} %>></td>
                         <td><%=index++ %></td>
                         <td><%=dto.getFirstName() %></td>
                         <td><%=dto.getLastName() %></td>

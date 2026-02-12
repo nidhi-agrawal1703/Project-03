@@ -20,7 +20,7 @@ $(function() {
 	var currentDay = today.getDate();
 
 	var maxDate = new Date(currentYear, currentMonth + 3, currentDay);
-
+	
 	$("#udatee").datepicker({
 		dateFormat : 'dd-mm-yy',
 		changeMonth : true,

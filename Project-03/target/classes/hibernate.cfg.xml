@@ -15,7 +15,11 @@
 		<property name="show_sql">true</property>
 		<property name="format_sql">true</property>
 		
-		<!--  <mapping resource="in/ro/rays/proj3/demo/UserDTO.hbm.xml" /> -->
+		<mapping resource="in/co/rays/proj3/hbm/CompanyDTO.hbm.xml" />
+		<mapping resource="in/co/rays/proj3/hbm/CouponDTO.hbm.xml" />
+		<mapping resource="in/co/rays/proj3/hbm/InquiryDTO.hbm.xml" />
+		<mapping resource="in/co/rays/proj3/hbm/StaffDTO.hbm.xml" />
+		<mapping resource="in/co/rays/proj3/hbm/CustomerDTO.hbm.xml" />
 		<mapping resource="in/co/rays/proj3/hbm/TimetableDTO.hbm.xml" />
 		<mapping resource="in/co/rays/proj3/hbm/FacultyDTO.hbm.xml" />
 		<mapping resource="in/co/rays/proj3/hbm/SubjectDTO.hbm.xml" />
@@ -26,5 +30,6 @@
 		<mapping resource="in/co/rays/proj3/hbm/RoleDTO.hbm.xml" />
 		<mapping resource="in/co/rays/proj3/hbm/CollegeDTO.hbm.xml"/>
 		<mapping resource="in/co/rays/proj3/hbm/ProductDTO.hbm.xml"/>
+		
     </session-factory>
 </hibernate-configuration>

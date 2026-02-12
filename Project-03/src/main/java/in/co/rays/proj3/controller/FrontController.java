@@ -24,6 +24,7 @@ import in.co.rays.proj3.util.ServletUtility;
  * @author Nidhi
  * @version 1.0
  */
+
 @WebFilter(urlPatterns= {"/doc/*","/ctl/*"})
 public class FrontController implements Filter {
 
@@ -50,7 +51,7 @@ public class FrontController implements Filter {
 			ServletUtility.forward(ORSView.LOGIN_VIEW,request,response);
 			return;
 		}else {
-			chain.doFilter(req, resp);
+			chain.doFilter(req, resp);//pass the control to next filter or next servlet
 		}
 		
 	}
